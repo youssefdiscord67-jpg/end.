@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>...</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Tahoma, Arial;
+  background:
+    radial-gradient(circle at 15% 15%, #47305e 0%, transparent 40%),
+    radial-gradient(circle at 90% 85%, #203d5a 0%, transparent 40%),
+    linear-gradient(140deg, #080811, #151321, #070b14);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, #ffffffaa 50%, transparent),
+    radial-gradient(1px 1px at 70% 20%, #ffffff99 50%, transparent),
+    radial-gradient(2px 2px at 80% 70%, #ffffff77 50%, transparent),
+    radial-gradient(1px 1px at 35% 80%, #ffffffaa 50%, transparent),
+    radial-gradient(2px 2px at 55% 50%, #ffffff66 50%, transparent);
+  background-size: 250px 250px;
+  opacity: .6;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  min-height: 590px;
+  padding: 26px;
+  border-radius: 24px;
+  border: 1px solid #ffffff20;
+  background: linear-gradient(145deg, #211d30ee, #111522ee);
+  box-shadow: 0 20px 90px #0009,
+              0 0 40px #8862aa22;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(15px);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ffffff20;
+  padding-bottom: 18px;
+  color: #c8b9d9;
+  font-size: 13px;
+}
+
+.logo {
+  color: #eee2ff;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px 0;
+}
+
+.page {
+  width: 100%;
+  animation: appear .8s ease;
+}
+
+.small {
+  color: #b89bd6;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 29px;
+  line-height: 1.8;
+  font-weight: normal;
+  color: #f5eaff;
+  text-shadow: 0 0 25px #b28bd866;
+}
+
+p {
+  color: #c8c2d2;
+  font-size: 16px;
+  line-height: 2.2;
+  white-space: pre-line;
+}
+
+button {
+  background: linear-gradient(135deg, #a17ac2, #584879);
+  color: white;
+  border: 1px solid #ffffff35;
+  padding: 14px 35px;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 5px 30px #a17ac244;
+  transition: .3s;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+footer {
+  text-align: center;
+  border-top: 1px solid #ffffff20;
+  padding-top: 20px;
+  color: #9388a4;
+  font-size: 12px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+<header>
+  <span class="logo">...</span>
+  <span>رسالة صغيرة</span>
+</header>
+
+<main id="content">
+
+<div class="page">
+  <div class="small">WELCOME</div>
+  <h1>أهلاً فيكِ</h1>
+  <p>في شي صغير حابب فرجيكي ياه...
+خدي وقتك واقرئي على مهلك.</p>
+</div>
+
+</main>
+
+<footer>
+  <button id="next" onclick="nextPage()">كمّلي</button>
+  <p>من كل قلبي</p>
+</footer>
+
+</div>
+
+<script>
+
+let page = 0;
+
+const pages = [
+
+`
+<div class="page">
+<div class="small">BEFORE WE START</div>
+<h1>abel ma to2re kel shi bde elek ane b7ebek ktir e be3sha3ek w bmout fiki ya umre ente.</p>
+</div>
+`,
+
+`
+<div class="page">
+<div class="small">THE TRUTH</div>
+<h1>يمكن أكتر شي وجعني...</h1>
+<p>enou kenet 3m 7awel 5ale kel shi baynetna w zabto w ma ntabahet enou ane 3m mashe el 3ale2a w m5aliha 3a ejrayha w mfaker 7ale enou ente ma3ay 3m tjarbe w mfaker enou kelmet 7abibek hie shi 3enda ktir 3endek bs tole3 el 3akes.</p>
+</div>
+`,
+
+`
+<div class="page">
+<div class="small">THE LAST WORDS</div>
+<h1>وهون قراري...</h1>
+<p>t3ebet mn elet ehtemamek w mataltek kela w t3ebet enou ane e5er wa7ad bi tfakre fi w t3ebet enou kel ref2atek aham mene w t3ebet mn bnt fayte rlt bs bel 7ake w hie bi dal bara el  bet w ma pte7ke 7abiba wala shu w bs bel esem 7abibte w bs bda te3melo shi bi t5ale rou7o totla3 ta te3mala w hie 3m tot7ake mapsouta 
+
+ 5alina netrok w 5ale ref2atek w el 3alam ele bi dale lez2a fihon w ele ba3adouke 3ano yetjawazouke w ya3touke el ehtemam ele ame 3m 7awel 2a3tiki y bs emte bi kel mara bu tkasri bi lel bouroude w w do7ke 3a wejek </p>
+</div>
+`
+
+];
+
+function nextPage() {
+
+  const content = document.getElementById("content");
+  const button = document.getElementById("next");
+
+  if (page < pages.length) {
+
+    content.innerHTML = pages[page];
+    page++;
+
+    button.innerText =
+      page === pages.length ? "النهاية" : "كمّلي";
+
+  } else {
+
+    content.innerHTML = `
+    <div class="page">
+      <div class="small">THE END</div>
+      <h1>آخر جملة.</h1>
+      <p>bu kel mara kente te2zini fiha w te3male kel 8alat mnabhek 3leh ane ma tsewi kente te3mali w dal elek bs e7kiki ma trou7e w tetrkini kermal trode 3a kam we7de 7a ybi3ouke bs hayeke layke wen wasalte 7alek ente kelo kermal kam bnt naza3ouke w kermal ehmalek ele 3emlito kermal mfakra 7a dal m3k w  te3male  ele bdk ya.</p>
+      <p> naza3te kel shi mn kam sha8le kenet z8iti saret kbiri w betmanelek el sa3ade kela w ensini hala2 ma3ash fu 7ada m3k...7abibek  el 2adim:youssef.</p>
+</div>
+    </div>`;
+
+    button.style.display = "none";
+  }
+
+}
+
+</script>
+
+</body>
+</html>
